@@ -47,7 +47,7 @@ class MainActivity : Activity() {
             setPadding(0, 8, 0, 14)
         }
         urlInput = EditText(this).apply {
-            hint = "Enter Mini Alan server URL"
+            hint = "Paste your secure server URL (https://...)"
             setSingleLine(true)
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
@@ -57,11 +57,11 @@ class MainActivity : Activity() {
             text = "CONNECT"
             setOnClickListener {
                 val url = urlInput.text.toString().trim()
-                if (url.startsWith("https://") || url == "http://127.0.0.1:5000") {
+                if (url.startsWith("https://")) {
                     prefs.edit().putString("server_url", url).apply()
                     web.loadUrl(url)
                 } else {
-                    urlInput.error = "Enter a valid server URL"
+                    urlInput.error = "Use a secure https:// URL"
                 }
             }
         }
@@ -76,7 +76,7 @@ class MainActivity : Activity() {
         root.addView(connect, LinearLayout.LayoutParams(-1, -2))
         root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
-        if (saved.startsWith("https://") || saved == "http://127.0.0.1:5000") web.loadUrl(saved)
+        if (saved.startsWith("https://")) web.loadUrl(saved)
     }
 
     @Deprecated("Deprecated in Android")
